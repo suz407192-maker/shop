@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="testname - a curated PC component catalogue for Amazon UK." />
+    <title>testname | PC components, simply chosen</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">UK PC component catalogue · No live prices · Amazon UK links only</div>
+    <header class="site-header">
+      <a class="brand" href="#home" data-page-link="home" aria-label="testname home">
+        <svg class="brand-mark" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 13h34M27 13v28M17 41h20M17 21h20M17 21v10h20V21" /></svg>
+        <span>test<span>name</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home" data-page-link="home">Home</a>
+        <a href="#catalog" data-page-link="catalog">Catalogue</a>
+        <a href="#builder" data-page-link="builder">PC Builder</a>
+        <a href="#buildlist" data-page-link="buildlist">My Build</a>
+        <a href="#settings" data-page-link="settings">Settings</a>
+        <a href="#admin" data-page-link="admin" class="account-link"><span class="account-dot"></span> Account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page active" data-page="home">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">CURATED HARDWARE FOR THE UK</p>
+            <h1>Build your next setup <em>with intent.</em></h1>
+            <p class="hero-text">Browse hand-picked PC parts and accessories. Choose your category, filter your options, then check the latest offer on Amazon UK.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#catalog" data-page-link="catalog">Explore the catalogue <span>→</span></a>
+              <a class="text-link" href="#builder" data-page-link="builder">Plan a build <span>↗</span></a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="grid-spark"></div>
+            <div class="hero-chip"><span>TESTNAME</span><b>T</b><i>PC COMPONENTS</i></div>
+            <div class="float-card top-card"><small>BUILD STATUS</small><strong>Balanced</strong><span class="status-live">● Ready to plan</span></div>
+            <div class="float-card bottom-card"><small>CURATED FOR</small><strong>UK builders</strong><span>Amazon UK ready ↗</span></div>
+          </div>
+        </section>
+
+        <section class="home-section category-section">
+          <div class="section-heading"><div><p class="eyebrow">SHOP BY SHELF</p><h2>Everything a PC needs.</h2></div><a href="#catalog" data-page-link="catalog" class="text-link">See all categories <span>→</span></a></div>
+          <div id="categoryCards" class="category-cards"></div>
+        </section>
+
+        <section class="builder-banner">
+          <div><p class="eyebrow">NOT SURE WHERE TO START?</p><h2>Set a budget. Pick the parts.<br /><em>We’ll help you make it work.</em></h2></div>
+          <a class="button button-light" href="#builder" data-page-link="builder">Open PC Builder <span>→</span></a>
+        </section>
+
+        <section class="home-section steps-section">
+          <div class="section-heading"><div><p class="eyebrow">THE SIMPLE ROUTE</p><h2>Find the right hardware.</h2></div></div>
+          <div class="steps"><article><b>01</b><h3>Choose a shelf</h3><p>Start with the part or accessory you are looking for.</p></article><article><b>02</b><h3>Refine your picks</h3><p>Filter by brand and a realistic budget range.</p></article><article><b>03</b><h3>Check Amazon UK</h3><p>Open Amazon UK for availability and current pricing.</p></article></div>
+        </section>
+      </section>
+
+      <section class="page" data-page="catalog">
+        <div class="page-intro"><p class="eyebrow">THE CATALOGUE</p><h1>Find the <em>right part.</em></h1><p>Use the filters to explore selected PC hardware. Availability is not checked in this demo; confirm it on Amazon UK.</p></div>
+        <div class="catalog-layout">
+          <aside class="filter-panel" aria-label="Product filters">
+            <div class="filter-heading"><h2>Filter</h2><button id="clearFilters" class="text-button">Clear all</button></div>
+            <label class="search-wrap"><span class="sr-only">Search products</span><input id="searchInput" type="search" placeholder="Search model or brand" /><span>⌕</span></label>
+            <div class="filter-group"><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="all">All components</option></select></div>
+            <div class="filter-group"><label for="brandFilter">Brand</label><select id="brandFilter"><option value="all">All brands</option></select></div>
+            <div class="filter-group"><label for="budgetFilter">Budget range</label><select id="budgetFilter"><option value="all">Any budget</option><option value="entry">Entry level</option><option value="mid">Mid range</option><option value="high">Performance</option><option value="premium">Premium</option></select></div>
+            <div class="availability-note"><span>i</span><p>Amazon availability is <strong>not checked</strong> in this local demo.</p></div>
+          </aside>
+          <div class="catalog-content"><div class="catalog-toolbar"><p id="resultCount">Showing products</p><button class="mobile-filters" aria-expanded="false">Filters</button></div><div id="productGrid" class="product-grid"></div></div>
+        </div>
+      </section>
+
+      <section class="page" data-page="builder">
+        <div class="page-intro builder-intro"><p class="eyebrow">PC BUILDER</p><h1>Make your budget <em>work harder.</em></h1><p>Choose the parts you need and a spending limit. Recommendations use demo estimates, not live Amazon prices.</p></div>
+        <div class="builder-layout">
+          <form id="builderForm" class="builder-form">
+            <fieldset><legend>1. What are you building?</legend><div class="use-case-options"><label><input type="radio" name="useCase" value="gaming" checked /><span>Gaming</span></label><label><input type="radio" name="useCase" value="creative" /><span>Creative work</span></label><label><input type="radio" name="useCase" value="everyday" /><span>Everyday PC</span></label></div></fieldset>
+            <fieldset><legend>2. Set your budget</legend><div class="budget-input"><span>£</span><input id="builderBudget" type="number" min="100" max="10000" value="900" /><small>Internal planning estimate only</small></div></fieldset>
+            <fieldset><legend>3. Choose your shelves</legend><div id="builderParts" class="part-checks"></div></fieldset>
+            <button class="button button-primary" type="submit">Get recommendations <span>→</span></button>
+          </form>
+          <section class="builder-results" aria-live="polite"><div class="builder-result-top"><p class="eyebrow">YOUR PLAN</p><h2 id="builderTitle">A balanced starting point.</h2><p id="builderMessage">Select your parts and budget, then generate a useful starting list.</p></div><div id="builderRecommendations" class="recommendation-list"><div class="empty-builder"><span>↗</span><p>Your recommendations will appear here.</p></div></div><div id="builderAdvice" class="builder-advice"></div><div class="compatibility-note"><span>✓</span><p>Simple CPU, motherboard and RAM compatibility checks are included in the demo logic.</p></div><button id="openBuildList" class="button button-light build-list-button" type="button" disabled>View full build list <span>→</span></button></section>
+        </div>
+      </section>
+
+      <section class="page" data-page="buildlist">
+        <div class="page-intro"><p class="eyebrow">MY BUILD</p><h1>Your selected <em>PC parts.</em></h1><p>Each price is a planning estimate. Confirm current price, stock and compatibility on Amazon UK before purchasing.</p></div>
+        <div class="build-list-layout"><section id="buildListEmpty" class="build-empty"><span>+</span><h2>No build created yet.</h2><p>Use PC Builder to select components and create your shopping list.</p><a class="button button-primary" href="#builder" data-page-link="builder">Open PC Builder <span>→</span></a></section><section id="buildListContent" class="build-list-content hidden"><div class="build-summary"><div><p class="eyebrow">ESTIMATED TOTAL</p><strong id="buildTotal">£0</strong><p id="buildBudgetStatus">Create a build to compare it with your budget.</p></div><a class="button button-primary" href="#catalog" data-page-link="catalog">Continue browsing <span>→</span></a></div><div id="buildListItems" class="build-list-items"></div><section id="buildListAdvice" class="build-list-advice"></section></section></div>
+      </section>
+
+      <section class="page" data-page="settings">
+        <div class="page-intro"><p class="eyebrow">YOUR VIEW</p><h1>Make it feel <em>like yours.</em></h1><p>Visual preferences are stored only in this browser.</p></div>
+        <div class="settings-grid"><section class="setting-card"><div><p class="eyebrow">APPEARANCE</p><h2>Colour mode</h2></div><div class="segmented" role="group" aria-label="Colour mode"><button data-theme-choice="light">Light</button><button data-theme-choice="dark">Dark</button><button data-theme-choice="system">System</button></div></section><section class="setting-card"><div><p class="eyebrow">ACCENT</p><h2>Pick a signal colour</h2></div><div class="accent-picker"><button data-accent="gold" aria-label="Gold accent"></button><button data-accent="blue" aria-label="Blue accent"></button><button data-accent="lime" aria-label="Lime accent"></button></div></section><section class="setting-card"><div><p class="eyebrow">CARDS</p><h2>Shape of the shelves</h2></div><div class="segmented" role="group" aria-label="Card style"><button data-card-choice="soft">Soft</button><button data-card-choice="sharp">Sharp</button></div></section><section class="setting-card account-setting"><div><p class="eyebrow">ACCOUNT</p><h2>Not signed in</h2><p>Personal accounts and saved favourites are planned for a later version.</p></div><span class="planned-badge">Planned</span></section></div>
+      </section>
+
+      <section class="page" data-page="admin">
+        <div class="page-intro"><p class="eyebrow">LOCAL DEMO</p><h1>Admin <em>area.</em></h1><p>This login exists only in this browser session. Do not use demo credentials on a public site.</p></div>
+        <div class="admin-shell"><section id="loginPanel" class="login-panel"><div class="lock-icon">⌁</div><h2>Sign in to manage the demo</h2><p>Use the local demonstration account.</p><form id="loginForm"><label>Username<input id="adminUser" autocomplete="username" required /></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required /></label><button class="button button-primary" type="submit">Sign in <span>→</span></button><p id="loginError" class="form-error" role="alert"></p></form><div class="demo-credentials"><span>Demo credentials</span><strong>admin / admin</strong></div></section><section id="adminPanel" class="admin-panel hidden"><div class="admin-welcome"><div><p class="eyebrow">SIGNED IN LOCALLY</p><h2>Welcome, admin.</h2><p>Update the demo availability labels below. Changes reset when the page reloads.</p></div><button id="signOut" class="text-button">Sign out</button></div><div id="adminProducts" class="admin-products"></div></section></div>
+      </section>
+    </main>
+
+    <footer><div class="brand footer-brand"><svg class="brand-mark" viewBox="0 0 54 54" aria-hidden="true"><path d="M10 13h34M27 13v28M17 41h20M17 21h20M17 21v10h20V21" /></svg><span>test<span>name</span></span></div><p>Independent PC hardware catalogue. Amazon is a trademark of Amazon.com, Inc. or its affiliates.</p><p>Demo catalogue · No live price or stock data</p></footer>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
